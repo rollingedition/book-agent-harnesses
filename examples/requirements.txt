@@ -20,7 +20,7 @@ cryptography==50.0.2
     # via pyjwt
 cycler==0.12.1
     # via matplotlib
-fonttools==4.68.0
+fonttools==4.69.1
     # via matplotlib
 h11==0.16.0
     # via
