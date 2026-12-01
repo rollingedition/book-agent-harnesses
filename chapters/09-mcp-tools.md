@@ -102,6 +102,8 @@ A server's tool description and input schema also reach the model, in the list o
 
 Renaming a server renames every tool it offers, because the name is part of the prefix. The table's entries change with it. A server name that does not match `[a-z][a-z0-9]*` is refused when the server is defined, so a bad name fails before any run starts, not during a call.
 
+A result can also hold more than a person sees on the page it came from. Issue 7, which [the run on untrusted results](#output-is-untrusted) reads, carries its instruction in plain view. On a real tracker, an issue's raw text can hold parts that the rendered page never shows, such as an HTML comment, and an agent that reads the raw text receives them in full. So a person who opens the issue page to see why the agent asked for a change may not see what the model read. When the gate asks, show the raw text the model read beside its question. The evidence that such text is in use is preliminary. A 2026 preprint with released code and data found hidden text addressed to agents in GitHub issues, pull requests and READMEs, including attacks aimed at maintainers' triage and review agents ([Nakibly and Babo, arXiv:2611.28763v1, preprint, read Dec 1, 2026](https://arxiv.org/abs/2611.28763)). Its authors work for a security vendor, so take the finding as a caution, and it changes none of this chapter's rules.
+
 **Working rule:** Review each server before you connect it, keep its tools in your own table, and read the run's refusals after every server update. Review a server's code before the harness starts it, and run one you did not write in a container or a virtual machine.
 
 ## Decisions this chapter made {#mcp-tools-decisions}
