@@ -117,5 +117,5 @@ typing-inspection==0.4.5
     #   pydantic
 tzdata==2026.6
     # via python-dateutil
-uvicorn==0.54.0
+uvicorn==0.55.0
     # via mcp
