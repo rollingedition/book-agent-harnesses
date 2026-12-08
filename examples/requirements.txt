@@ -52,7 +52,7 @@ numpy==2.5.5
     # via
     #   contourpy
     #   matplotlib
-opentelemetry-api==1.45.3
+opentelemetry-api==1.46.1
     # via mcp
 packaging==26.4
     # via pytest
