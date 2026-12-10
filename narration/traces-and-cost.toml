@@ -19,6 +19,7 @@ say = "The code draws each recorded run as one point: its steps along the bottom
 say = "A scripted parent starts a child on T-04. The child's records print under the call that started it, each with the parent's call ID. The gate refuses the child's finish, and the child stops with a question. The output gives the child's run, the call that started it, the held step, the sums of the parent's and the child's tokens, the child's budget, {{out:child-trace-under-parent:child budget}} steps, and the parent's stop, {{out:child-trace-under-parent:parent ended}}."
 
 [terms]
+"arXiv:2612.15434v1" = "archive, two six one two, dot one five four three four, version one"
 "llama-cpp-python" = "llama C P P python"
 "ASCII" = "ask ee"
 "c1" = "c one"

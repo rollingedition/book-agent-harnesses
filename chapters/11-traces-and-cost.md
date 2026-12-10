@@ -104,6 +104,10 @@ So the step-capped runs carry more of the cost than their steps suggest: {{out:f
 
 **Working rule:** Report a cost as the steps, tool calls and tokens of each run, grouped by how it ended, with the groups printed beside each other. Quote no money. Read a step-capped group as tokens spent without a finish, and not as evidence about the task until a second measure says otherwise.
 
+### A caution about cached input {#cached-input-count}
+
+One caution about the token count comes from a single 2026 preprint with open code, which this book did not reproduce. Reischl and Feurer report that "pricing tokens without cache accounting", which sums cached input together with fresh input, changed which of two approaches looked cheaper for three of six models ([Reischl and Feurer, arXiv:2612.15434v1, preprint, read Dec 10, 2026](https://arxiv.org/abs/2612.15434)). Keep cached input as its own count when your provider reports it; this book's recorded runs carry no cache split, so its counts cannot show that effect.
+
 ## Keep your own field names, and map them at the edge {#own-fields}
 
 The record's token fields are `prompt_tokens` and `completion_tokens`, and they are the book's own. The OpenTelemetry project publishes conventions for telemetry from generative AI systems. Its GenAI spans page, in revision v1.37.0 of the semantic conventions, names the same two counts `gen_ai.usage.input_tokens` and `gen_ai.usage.output_tokens` ([the semantic conventions, GenAI spans](https://raw.githubusercontent.com/open-telemetry/semantic-conventions/v1.37.0/docs/gen-ai/gen-ai-spans.md)). In that revision the page marks its status as "Development", so the names may change. The book does not use OpenTelemetry. The [token-count example](#token-counts) prints the two names beside the book's fields, as data only, and this chapter makes no claim about how an OpenTelemetry tool reads a trace.
