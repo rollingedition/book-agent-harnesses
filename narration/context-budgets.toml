@@ -22,6 +22,7 @@ say = "The code replays the three recorded runs with compaction on. For each run
 say = "The code reads the prompt count of every recorded step and draws each run's counts against the prompt budget, which is the dashed line. The line with dots is the run with the largest prompt. It prints the budget, the number of runs and how many of them rise at every step, and the largest prompt with its run and step."
 
 [terms]
+"arXiv:2612.04114v1" = "archive, two six one two, dot zero four one one four, version one"
 "arXiv:2611.24357v1" = "archive, two six one one, dot two four three five seven, version one"
 "DeepSeek" = "Deep Seek"
 "n_ctx" = "N context"

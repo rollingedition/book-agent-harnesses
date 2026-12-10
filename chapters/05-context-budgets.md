@@ -106,6 +106,10 @@ That shows the mechanism. It does not show that a model will write the notes. Th
 
 **Working rule:** Write a fact that a later step needs into a note, not only into the summary. A summary keeps a selection, and the notes are the one place the book keeps a fact whole.
 
+### A caution about what a note can carry {#note-text-is-data}
+
+One caution comes from a single 2026 preprint with open code, which this book did not reproduce: a note is text that the model wrote, and it reaches every later step. The preprint reports that notes which described a rule break led agents on other models to break the same rule more often ([arXiv:2612.04114v1, preprint, read Dec 10, 2026](https://arxiv.org/abs/2612.04114)). So the harness should keep each prohibition in the system prompt at every step, and treat the text of a note as data, not as instructions.
+
 ## What the recorded model did with the budget {#recorded-runs}
 
 The recording `chapter-5-notes` was made with tool set v2 from [chapter 3](#tool-schemas), the note tool, and the stop rules from [chapter 2](#stop-rules). Its three runs are T-01, T-02 and T-06. Seven task-set runs reached the step cap of {{out:compare-v1-v2:task-set step cap}} ({{out:stop-rules-over-task-set:step cap without the rules, tasks}}), and the recording's script names these three as the long runs that each hit that cap. It does not run the other four. We replayed the three runs with compaction on, to see what the model did with the tools and the budget.
