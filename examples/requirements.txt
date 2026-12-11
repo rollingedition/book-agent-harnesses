@@ -26,9 +26,9 @@ h11==0.16.0
     # via
     #   httpcore2
     #   uvicorn
-httpcore2==2.18.0
+httpcore2==2.18.1
     # via httpx2
-httpx2==2.18.0
+httpx2==2.18.1
     # via mcp
 idna==3.21
     # via
@@ -117,5 +117,5 @@ typing-inspection==0.4.5
     #   pydantic
 tzdata==2026.6
     # via python-dateutil
-uvicorn==0.55.0
+uvicorn==0.56.0
     # via mcp
