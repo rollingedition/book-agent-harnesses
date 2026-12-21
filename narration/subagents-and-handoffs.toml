@@ -21,6 +21,7 @@ starts = "Objective: find out why"
 say = "A brief for the T zero two child, written as four labelled lines: the objective, the output format, the tools and sources, and the boundaries. The boundaries say that no test and no other file may change, and that a public name is not renamed; the child asks the person instead."
 
 [terms]
+"arXiv:2612.17996v1" = "archive, two six one two, dot one seven nine nine six, version one"
 "T-01" = "T zero one"
 "T-02" = "T zero two"
 "v1" = "v one"
