@@ -133,6 +133,8 @@ The third is a split the parent can't reconcile. Two children that edit the same
 
 The fourth is cost that doesn't show. A child's tokens are its own, and the vendor's figure puts a multi-agent system at about fifteen times a chat's tokens. Trace each child's tokens on its own record, as [chapter 11](#traces-and-cost) does, or the cost of a split never reaches the parent's count.
 
+The last is a rule the child can't enforce. A child told to enforce a rule can check it only against the facts it sees, so a child that never saw the records the rule reads may pass the change and report that all is well. One preprint found this in a multi-agent system that writes to health records, where no agent fetched the earlier record the rule needed ([Chen and Sun, arXiv:2612.17996v1, preprint, read Dec 21, 2026](https://arxiv.org/abs/2612.17996); reported by its authors, one benchmark, not reproduced here). So the parent hands the child the records the rule reads, as a file or a tool the child can call, and checks that the child's trace shows them being read.
+
 **Working rule:** Count a child's budget in model calls, give its parent only the means to ask, and check each split's edits against the files the other children changed before you merge them. Trace each child's tokens on its own record, so a split's cost is counted where it is spent.
 
 ## Decisions this chapter made {#subagent-decisions}

@@ -37,6 +37,7 @@ say = "A table of how each version's runs ended: finish, asking the user, or the
 
 [terms]
 "arXiv:2611.23335v1" = "archive, two six one one, dot two three three three five, version one"
+"arXiv:2611.14320v1" = "archive, two six one one, dot one four three two zero, version one"
 "LiveCodeBench" = "Live Code Bench"
 "pass@1" = "pass at one"
 "pass^k" = "pass hat k"
