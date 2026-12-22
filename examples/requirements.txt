@@ -44,9 +44,9 @@ kiwisolver==1.5.1
     # via matplotlib
 matplotlib==3.11.2
     # via -r base.in
-mcp==2.3.0
+mcp==2.4.0
     # via -r base.in
-mcp-types==2.3.0
+mcp-types==2.4.0
     # via mcp
 numpy==2.5.5
     # via
@@ -79,7 +79,7 @@ pytest==9.2.0
     # via -r base.in
 python-dateutil==4.0.0
     # via matplotlib
-python-multipart==0.0.36
+python-multipart==0.0.37
     # via mcp
 referencing==0.37.0
     # via
@@ -91,7 +91,7 @@ rpds-py==2026.9.1
     #   referencing
 sse-starlette==4.0.1
     # via mcp
-starlette==1.10.0
+starlette==1.11.1
     # via
     #   mcp
     #   sse-starlette
