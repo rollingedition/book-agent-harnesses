@@ -44,9 +44,9 @@ kiwisolver==1.5.1
     # via matplotlib
 matplotlib==3.11.2
     # via -r base.in
-mcp==2.3.0
+mcp==2.4.0
     # via -r base.in
-mcp-types==2.3.0
+mcp-types==2.4.0
     # via mcp
 numpy==2.5.5
     # via
