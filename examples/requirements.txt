@@ -91,7 +91,7 @@ rpds-py==2026.9.1
     #   referencing
 sse-starlette==4.0.1
     # via mcp
-starlette==1.11.1
+starlette==1.11.2
     # via
     #   mcp
     #   sse-starlette
