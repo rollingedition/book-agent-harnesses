@@ -46,7 +46,7 @@ matplotlib==3.11.2
     # via -r base.in
 mcp==2.4.0
     # via -r base.in
-mcp-types==2.4.0
+mcp-types==2.4.1
     # via mcp
 numpy==2.5.5
     # via
@@ -69,7 +69,7 @@ pydantic==2.14.4
     #   mcp-types
 pydantic-core==2.50.5
     # via pydantic
-pygments==2.21.0
+pygments==2.21.1
     # via pytest
 pyjwt==2.15.1
     # via mcp
