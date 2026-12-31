@@ -48,7 +48,7 @@ mcp==2.4.1
     # via -r base.in
 mcp-types==2.4.1
     # via mcp
-numpy==2.5.5
+numpy==2.6.0
     # via
     #   contourpy
     #   matplotlib
