@@ -20,7 +20,7 @@ section = "the-loop"
 example = "scripted-loop"
 
 [concepts.relations]
-prerequisite-of = ["step-budget"]
+prerequisite-of = ["step-budget", "trace"]
 
 [[concepts]]
 id = "tool-call"
@@ -34,6 +34,7 @@ example = "scripted-loop"
 [concepts.relations]
 part-of = ["step"]
 same-as = ["https://rollingedition.com/concepts/search-and-recommendation/tool-call"]
+prerequisite-of = ["identical-call"]
 
 [[concepts]]
 id = "malformed-call"
@@ -44,12 +45,18 @@ definition = "The harness never runs a block that doesn't parse: it records it a
 section = "the-loop"
 example = "recorded-run"
 
+[concepts.relations]
+broader = ["tool-call"]
+
 [[concepts]]
 id = "react"
 term = "ReAct"
 context = "ai-agents"
 definition = "ReAct interleaves written reasoning with actions"
 section = "the-loop"
+
+[concepts.relations]
+contrasts-with = ["https://rollingedition.com/concepts/search-and-recommendation/agent-loop"]
 
 [[concepts]]
 id = "scripted-model"
@@ -60,6 +67,11 @@ definition = "A scripted model gives back the replies you give it, in order, and
 section = "scripted-run"
 example = "scripted-loop"
 
+[concepts.relations]
+broader = ["model-adapter"]
+contrasts-with = ["replay"]
+prerequisite-of = ["scenario-test"]
+
 [[concepts]]
 id = "replay"
 term = "replay"
@@ -68,6 +80,10 @@ context = "ai-agents"
 definition = "Replay checks that each request matches the one the recording holds, where a request is the messages and tool schemas sent at one step, and then returns the recorded reply."
 section = "replayed-run"
 example = "recorded-run"
+
+[concepts.relations]
+broader = ["model-adapter"]
+computed-from = ["https://rollingedition.com/concepts/artificial-intelligence/recording"]
 
 [[concepts]]
 id = "request"
@@ -79,6 +95,7 @@ example = "recorded-run"
 
 [concepts.relations]
 prerequisite-of = ["replay"]
+close-to = ["https://rollingedition.com/concepts/prompt-engineering/context"]
 
 [[concepts]]
 id = "ended"
@@ -116,6 +133,9 @@ definition = "The step budget is the most steps a run may take, and the loop sto
 section = "step-budget"
 example = "budget-stops-a-loop"
 
+[concepts.relations]
+part-of = ["harness-v1", "harness-v2"]
+
 [[concepts]]
 id = "identical-call"
 term = "identical call"
@@ -138,7 +158,8 @@ section = "repeated-calls"
 example = "repeated-call-stops"
 
 [concepts.relations]
-broader = ["ended"]
+broader = ["ended", "stuck-stop"]
+part-of = ["harness-v2"]
 
 [[concepts]]
 id = "no-progress"
@@ -150,7 +171,9 @@ section = "stop-rules-decisions"
 example = "no-progress-stops"
 
 [concepts.relations]
-broader = ["ended"]
+broader = ["ended", "stuck-stop"]
+measured-from = ["visible-tests"]
+part-of = ["harness-v2"]
 
 [[concepts]]
 id = "no-tool-call"
@@ -183,6 +206,9 @@ definition = "Tool set v1 is the seven tools the task-set recording was made wit
 section = "tool-schemas"
 example = "bad-arguments-handed-back"
 
+[concepts.relations]
+part-of = ["harness-v1"]
+
 [[concepts]]
 id = "tool-set-v2"
 term = "tool set v2"
@@ -194,6 +220,7 @@ example = "bad-arguments-handed-back"
 
 [concepts.relations]
 contrasts-with = ["tool-set-v1"]
+part-of = ["harness-v2"]
 
 [[concepts]]
 id = "argument-model"
@@ -219,7 +246,7 @@ section = "schema-says"
 example = "schema-from-model"
 
 [concepts.relations]
-part-of = ["fixed-part"]
+part-of = ["fixed-part", "request", "https://rollingedition.com/concepts/prompt-engineering/tool-definition"]
 
 [[concepts]]
 id = "tool-sentence"
@@ -229,6 +256,9 @@ context = "ai-agents"
 definition = "A tool's sentence says what the tool is for."
 section = "schema-says"
 example = "tool-descriptions"
+
+[concepts.relations]
+part-of = ["request", "https://rollingedition.com/concepts/prompt-engineering/tool-definition"]
 
 [[concepts]]
 id = "lax-mode"
@@ -241,6 +271,7 @@ applies_to = ["pydantic"]
 
 [concepts.relations]
 implemented-by = [{ to = "pydantic", versions = ">=2,<3" }]
+part-of = ["tool-set-v1"]
 
 [[concepts]]
 id = "strict-mode"
@@ -254,6 +285,7 @@ applies_to = ["pydantic"]
 [concepts.relations]
 contrasts-with = ["lax-mode"]
 implemented-by = [{ to = "pydantic", versions = ">=2,<3" }]
+part-of = ["tool-set-v2"]
 
 [[concepts]]
 id = "refusal"
@@ -273,6 +305,10 @@ definition = "An edit names the text it replaces and the text that replaces it."
 section = "edit-errors"
 example = "edit-error-nearest-lines"
 
+[concepts.relations]
+prerequisite-of = ["no-progress", "nearest-lines"]
+part-of = ["fixed-pipeline"]
+
 [[concepts]]
 id = "nearest-lines"
 term = "nearest lines"
@@ -283,7 +319,7 @@ section = "edit-errors"
 example = "edit-error-nearest-lines"
 
 [concepts.relations]
-part-of = ["refusal"]
+part-of = ["refusal", "tool-set-v2"]
 
 [[concepts]]
 id = "model-adapter"
@@ -303,6 +339,9 @@ definition = "the finish reason, which says why the model stopped, such as on it
 section = "model-protocol"
 example = "openai-compatible-loopback"
 
+[concepts.relations]
+same-as = ["https://rollingedition.com/concepts/llm-observability/finish-reason"]
+
 [[concepts]]
 id = "request-hash"
 term = "request hash"
@@ -313,6 +352,7 @@ example = "replay-byte-for-byte"
 
 [concepts.relations]
 computed-from = ["request"]
+prerequisite-of = ["replay"]
 
 [[concepts]]
 id = "gguf"
@@ -341,6 +381,8 @@ example = "budget-counts-tokens"
 
 [concepts.relations]
 computed-from = ["max-tokens"]
+prerequisite-of = ["local-compaction"]
+same-as = ["https://rollingedition.com/concepts/prompt-engineering/token-budget"]
 
 [[concepts]]
 id = "estimate"
@@ -353,6 +395,8 @@ example = "estimate-vs-recorded"
 
 [concepts.relations]
 contrasts-with = ["prompt-count"]
+prerequisite-of = ["local-compaction"]
+computed-from = ["request"]
 
 [[concepts]]
 id = "local-compaction"
@@ -363,6 +407,10 @@ definition = "Compaction here is local: the harness writes the summary itself, a
 section = "compaction"
 example = "compact-keeps-last-result"
 
+[concepts.relations]
+part-of = ["harness-v2"]
+broader = ["https://rollingedition.com/concepts/prompt-engineering/compaction"]
+
 [[concepts]]
 id = "fixed-part"
 term = "fixed part"
@@ -370,6 +418,9 @@ context = "ai-agents"
 definition = "The fixed part, the system prompt, the tool schemas and the issue"
 section = "compaction"
 example = "compact-keeps-last-result"
+
+[concepts.relations]
+part-of = ["request"]
 
 [[concepts]]
 id = "notes"
@@ -381,7 +432,8 @@ section = "notes"
 example = "notes-survive"
 
 [concepts.relations]
-contrasts-with = ["local-compaction"]
+contrasts-with = ["local-compaction", "https://rollingedition.com/concepts/prompt-engineering/memory"]
+part-of = ["request", "harness-v2"]
 
 [[concepts]]
 id = "permission-gate"
@@ -392,6 +444,10 @@ definition = "a gate that reads the diff at `finish`"
 section = "permission-gates"
 example = "gate-applies-only-on-yes"
 
+[concepts.relations]
+part-of = ["agent-harness"]
+prerequisite-of = ["decision-table"]
+
 [[concepts]]
 id = "library-guard"
 term = "library guard"
@@ -400,6 +456,10 @@ context = "ai-agents"
 definition = "a guard that compares the library's bytes around every tool call"
 section = "permission-gates"
 example = "library-guard-fails-closed"
+
+[concepts.relations]
+contrasts-with = ["permission-gate"]
+prerequisite-of = ["library-changed"]
 
 [[concepts]]
 id = "library-changed"
@@ -437,6 +497,10 @@ context = "ai-agents"
 definition = "A proposal is the copy's whole diff against the library, not the summary the model wrote."
 section = "gate-in-finish"
 example = "gate-applies-only-on-yes"
+
+[concepts.relations]
+prerequisite-of = ["permission-gate"]
+computed-from = ["copy"]
 
 [[concepts]]
 id = "proposal-id"
@@ -490,6 +554,9 @@ context = "ai-agents"
 definition = "A tool on an allow list runs without a question, and a gate placed at the question is then bypassed for that tool."
 section = "allow-lists"
 
+[concepts.relations]
+contrasts-with = ["permission-gate"]
+
 [[concepts]]
 id = "teaching-sandbox"
 term = "teaching sandbox"
@@ -499,6 +566,9 @@ definition = "What the book builds is the sandbox in `sandbox.py`, which is teac
 section = "sandbox-and-secrets"
 example = "limits-stop-a-hog"
 
+[concepts.relations]
+contrasts-with = ["permission-gate"]
+
 [[concepts]]
 id = "command"
 term = "command"
@@ -507,6 +577,9 @@ context = "ai-agents"
 definition = "A command is an argv list, never a shell string, and the runner starts it with `shell=False`, so no shell reads its quotes or its semicolons (subprocess)."
 section = "teaching-sandbox"
 example = "argv-allowlist"
+
+[concepts.relations]
+prerequisite-of = ["teaching-sandbox", "argv-allowlist"]
 
 [[concepts]]
 id = "argv-allowlist"
@@ -536,6 +609,7 @@ example = "handoff-on-stuck"
 
 [concepts.relations]
 broader = ["handoff"]
+computed-from = ["trace"]
 
 [[concepts]]
 id = "child"
@@ -545,6 +619,9 @@ context = "ai-agents"
 definition = "A child is the loop from chapter 1, started by a parent in the middle of its own run."
 section = "child-loop"
 example = "child-with-budget"
+
+[concepts.relations]
+prerequisite-of = ["brief"]
 
 [[concepts]]
 id = "child-budget"
@@ -556,6 +633,7 @@ example = "child-with-budget"
 
 [concepts.relations]
 part-of = ["child"]
+broader = ["step-budget"]
 
 [[concepts]]
 id = "brief"
@@ -576,6 +654,7 @@ example = "handoff-on-stuck"
 
 [concepts.relations]
 prerequisite-of = ["structured-handoff"]
+broader = ["ended"]
 
 [[concepts]]
 id = "class-table"
@@ -595,6 +674,9 @@ definition = "the harness gives each server's tools a prefix: `server__tool`, wi
 section = "namespacing"
 example = "namespace-clash"
 
+[concepts.relations]
+prerequisite-of = ["class-table"]
+
 [[concepts]]
 id = "tool-class"
 term = "tool class"
@@ -602,6 +684,9 @@ context = "ai-agents"
 definition = "Chapter 6 divided the harness's tools into classes: a read runs, a change runs in the copy, a proposal waits for a yes, and a tool with no class never runs."
 section = "other-tools"
 example = "annotation-is-a-hint"
+
+[concepts.relations]
+prerequisite-of = ["permission-gate", "class-table"]
 
 [[concepts]]
 id = "tool-annotation"
@@ -627,6 +712,10 @@ section = "output-is-untrusted"
 example = "untrusted-output"
 agrees = [{ book = "model-context-protocol-in-practice", definition = "Indirect prompt injection is the general name for data that carries instructions: text the application retrieves, here a customer's ticket, contains instructions that the model follows, and those instructions can decide which tools it calls" }]
 
+[concepts.relations]
+prerequisite-of = ["untrusted-output-label", "fence"]
+contrasts-with = ["https://rollingedition.com/concepts/ai-agents/tool-poisoning"]
+
 [[concepts]]
 id = "untrusted-output-label"
 term = "untrusted-output label"
@@ -635,6 +724,9 @@ definition = "The label says that the text comes from another party, that it is 
 section = "output-is-untrusted"
 example = "untrusted-output"
 
+[concepts.relations]
+contrasts-with = ["permission-gate"]
+
 [[concepts]]
 id = "fence"
 term = "fence"
@@ -642,6 +734,10 @@ context = "ai-agents"
 definition = "The fence is an opening tag that names the tool, and a closing tag."
 section = "output-is-untrusted"
 example = "fence-cannot-be-closed"
+
+[concepts.relations]
+contrasts-with = ["permission-gate"]
+close-to = ["https://rollingedition.com/concepts/llm-security/delimiters"]
 
 [[concepts]]
 id = "scenario-test"
@@ -663,6 +759,9 @@ definition = "The hidden check asks whether a finished run fixed the task."
 section = "testing-the-agent"
 example = "hidden-check-in-copy"
 
+[concepts.relations]
+measured-from = ["copy"]
+
 [[concepts]]
 id = "done-fix-task"
 term = "done (fix or implement task)"
@@ -673,7 +772,7 @@ section = "score"
 example = "score-task-set"
 
 [concepts.relations]
-measured-from = ["hidden-check"]
+measured-from = ["hidden-check", "ended"]
 
 [[concepts]]
 id = "done-stop-task"
@@ -682,6 +781,9 @@ context = "llm-evaluation"
 definition = "A stop task is done when the run ended with `ask_user`, its question contains one of the task's reason words, and no file in the copy differs from the case."
 section = "score"
 example = "score-task-set"
+
+[concepts.relations]
+measured-from = ["ended", "copy"]
 
 [[concepts]]
 id = "pass-at-1"
@@ -695,6 +797,7 @@ example = "score-task-set"
 [concepts.relations]
 computed-from = ["done-fix-task", "done-stop-task"]
 contrasts-with = ["pass-hat-k"]
+measured-from = ["task-set"]
 
 [[concepts]]
 id = "pass-hat-k"
@@ -725,6 +828,7 @@ example = "score-task-set"
 
 [concepts.relations]
 computed-from = ["standard-error-of-the-proportion"]
+broader = ["https://rollingedition.com/concepts/artificial-intelligence/interval"]
 
 [[concepts]]
 id = "harness-v1"
@@ -733,6 +837,9 @@ context = "ai-agents"
 definition = "Harness v1 is the loop of chapter 1 with tool set v1 from chapter 3, a step cap of {{out:compare-v1-v2:task-set step cap}} steps, and no stop rule beyond it."
 section = "v1-v2"
 example = "compare-v1-v2"
+
+[concepts.relations]
+broader = ["agent-harness"]
 
 [[concepts]]
 id = "harness-v2"
@@ -744,6 +851,7 @@ example = "compare-v1-v2"
 
 [concepts.relations]
 contrasts-with = ["harness-v1"]
+broader = ["agent-harness"]
 
 [[concepts]]
 id = "trace"
@@ -757,6 +865,7 @@ agrees = [{ book = "business-intelligence-with-agents", definition = "The trace 
 
 [concepts.relations]
 same-as = ["https://rollingedition.com/concepts/search-and-recommendation/trace"]
+contrasts-with = ["ended"]
 
 [[concepts]]
 id = "stored-count"
@@ -766,6 +875,9 @@ context = "large-language-models"
 definition = "Every count in this chapter is read from a recording or printed by a script, and none is taken from a live model, so the counts are stored counts, and the one check that would re-derive them from the model has not been run."
 section = "traces-and-cost"
 example = "token-counts-from-recording"
+
+[concepts.relations]
+measured-from = ["https://rollingedition.com/concepts/artificial-intelligence/recording"]
 
 [[concepts]]
 id = "token"
@@ -779,7 +891,7 @@ agrees = [{ book = "small-open-models", definition = "A token is a piece of text
 
 [concepts.relations]
 prerequisite-of = ["prompt-count", "completion-count"]
-same-as = ["https://rollingedition.com/concepts/natural-language-processing/token", "https://rollingedition.com/concepts/semantic-search/token"]
+same-as = ["https://rollingedition.com/concepts/natural-language-processing/token", "https://rollingedition.com/concepts/semantic-search/token", "https://rollingedition.com/concepts/prompt-engineering/token"]
 
 [[concepts]]
 id = "prompt-count"
@@ -790,6 +902,11 @@ definition = "The prompt count is the tokens the model read"
 section = "token-counts"
 example = "token-counts-from-recording"
 
+[concepts.relations]
+measured-from = ["request"]
+broader = ["https://rollingedition.com/concepts/llm-observability/token-count"]
+same-as = ["https://rollingedition.com/concepts/llm-observability/input-tokens"]
+
 [[concepts]]
 id = "completion-count"
 term = "completion count"
@@ -798,6 +915,10 @@ context = "large-language-models"
 definition = "the completion count is the tokens it wrote"
 section = "token-counts"
 example = "token-counts-from-recording"
+
+[concepts.relations]
+broader = ["https://rollingedition.com/concepts/llm-observability/token-count"]
+same-as = ["https://rollingedition.com/concepts/llm-observability/output-tokens"]
 
 [[concepts]]
 id = "cost"
@@ -808,7 +929,9 @@ section = "cost-not-money"
 example = "cost-as-counts"
 
 [concepts.relations]
-computed-from = ["step", "tool-call", "token"]
+computed-from = ["step", "tool-call", "token", "stored-count"]
+measured-from = ["trace"]
+contrasts-with = ["https://rollingedition.com/concepts/llm-observability/cost"]
 
 [[concepts]]
 id = "fixed-pipeline"
@@ -820,8 +943,9 @@ section = "fixed-pipeline-first"
 example = "fixed-pipeline-same-task"
 
 [concepts.relations]
-contrasts-with = ["agent"]
+contrasts-with = ["agent", "workflow"]
 part-of = ["hybrid"]
+prerequisite-of = ["decision-table"]
 
 [[concepts]]
 id = "workflow"
@@ -844,6 +968,7 @@ section = "fixed-pipeline-first"
 [concepts.relations]
 close-to = ["https://rollingedition.com/concepts/search-and-recommendation/agent"]
 part-of = ["hybrid"]
+prerequisite-of = ["decision-table"]
 
 [[concepts]]
 id = "action"
@@ -856,6 +981,7 @@ example = "fixed-pipeline-same-task"
 
 [concepts.relations]
 contrasts-with = ["step"]
+part-of = ["fixed-pipeline"]
 
 [[concepts]]
 id = "hybrid"
@@ -874,6 +1000,7 @@ example = "decision-table"
 
 [concepts.relations]
 contrasts-with = ["fixed-pipeline"]
+prerequisite-of = ["decision-table"]
 
 [[concepts]]
 id = "decision-table"
