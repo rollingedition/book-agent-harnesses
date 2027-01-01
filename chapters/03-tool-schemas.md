@@ -16,7 +16,9 @@ The misreading is the model's own, and no tool design fixes it. The malformed ca
 
 ## A schema says what is allowed {#schema-says}
 
-A model writes a tool call from what it has been told about the tool, and the harness can refuse a bad call only by checking it against the same description. A tool schema is the description of a tool that a language model is given: its name, what it does, and the arguments it takes with their types. The model reads it to write a call in the form that the tool accepts. In this harness each tool has three parts: a name, one sentence of description, and an argument model, a small pydantic class that lists the fields the tool takes. The harness sends each tool's schema with the request, and the part that describes the arguments is built from that class, so the text the model reads and the check the harness runs come from one place.
+A model writes a tool call from what it has been told about the tool, and the harness can refuse a bad call only by checking it against the same description. A tool schema is the description of a tool that a language model is given: its name, what it does, and the arguments it takes with their types. The model reads it to write a call in the form that the tool accepts. In this harness each tool has three parts: a name, one sentence of description, and an argument model.
+
+In this book, an argument model is a small Python class, written with the pydantic library, that lists the arguments a tool takes, with their types and any limits on them. The agent's program checks each call against it before the tool runs. The harness sends each tool's schema with the request, and the part that describes the arguments is built from that class, so the text the model reads and the check the harness runs come from one place.
 
 That single place matters because a schema holds more than field names. Think of a tool's schema as the form the model fills in before it makes a call. Each line of the form names a field, says what kind of answer it wants, and may say how large an answer may be. A form can guide the person filling it in, but it cannot stop a wrong answer from being written. That is where the form stops being useful as a guard, and the harness has to do the checking that the form cannot.
 
@@ -40,7 +42,9 @@ Tool set v1 has {{out:tool-descriptions:v1 tools}} tools, each with one sentence
 
 ## Lax by default, strict on purpose {#lax-or-strict}
 
-A model asked for a number may write `"50"`, and a flag may arrive as `true`. The harness has to decide whether to take those values as meant, and pydantic answers by mode. In pydantic's default, lax mode, a value is converted when the conversion is clear and refused when it is not. Strict mode, in a data validator such as pydantic, is a setting that rejects a value of the wrong type instead of converting it. The text `"5"` then fails where a number is declared, rather than quietly becoming 5. The tool set v1 argument models use the default, and tool set v2's copies of them are strict.
+A model asked for a number may write `"50"`, and a flag may arrive as `true`. The harness has to decide whether to take those values as meant, and pydantic answers by mode. Lax mode, the default in the data validator pydantic, is a setting that converts a value of the wrong type when the conversion is clear and rejects it otherwise. Where a whole number is declared, the text `"50"` becomes 50, but 2.5 is rejected.
+
+Strict mode, in a data validator such as pydantic, is a setting that rejects a value of the wrong type instead of converting it. The text `"5"` then fails where a number is declared, rather than quietly becoming 5. The tool set v1 argument models use the default, and tool set v2's copies of them are strict.
 
 The schema is a hint, not a guarantee. OpenAI's [function-calling guide](https://developers.openai.com/api/docs/guides/function-calling) describes a setting also called `strict`, which constrains what the model generates: with it on, calls follow the schema reliably, and without it they are best effort. Pydantic's strict mode is a different mechanism. It checks a call after it arrives and does not constrain generation. This harness does not constrain what the model writes while it writes it, so every call is checked after it arrives, whatever the schema said.
 

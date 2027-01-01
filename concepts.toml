@@ -129,7 +129,7 @@ id = "step-budget"
 term = "step budget"
 aliases = ["step cap", "step_cap"]
 context = "ai-agents"
-definition = "The step budget is the most steps a run may take, and the loop stops when it reaches that number."
+definition = "A step budget, or step cap, is a limit on the number of calls to the model that one run of an agent may make. The run stops at that number, finished or not, so an agent getting nowhere can't go on using tokens."
 section = "step-budget"
 example = "budget-stops-a-loop"
 
@@ -227,7 +227,7 @@ id = "argument-model"
 term = "argument model"
 aliases = ["argument models"]
 context = "ai-agents"
-definition = "an argument model, a small pydantic class that lists the fields the tool takes"
+definition = "In this book, an argument model is a small Python class, written with the pydantic library, that lists the arguments a tool takes, with their types and any limits on them. The agent's program checks each call against it before the tool runs."
 section = "schema-says"
 example = "schema-from-model"
 applies_to = ["pydantic"]
@@ -264,7 +264,7 @@ part-of = ["request", "https://rollingedition.com/concepts/prompt-engineering/to
 id = "lax-mode"
 term = "lax mode"
 context = "ai-agents"
-definition = "In pydantic's default, lax mode, a value is converted when the conversion is clear and refused when it is not."
+definition = 'Lax mode, the default in the data validator pydantic, is a setting that converts a value of the wrong type when the conversion is clear and rejects it otherwise. Where a whole number is declared, the text `"50"` becomes 50, but 2.5 is rejected.'
 section = "lax-or-strict"
 example = "lax-and-strict"
 applies_to = ["pydantic"]
@@ -335,7 +335,7 @@ id = "finish-reason"
 term = "finish reason"
 aliases = ["finish_reason"]
 context = "large-language-models"
-definition = "the finish reason, which says why the model stopped, such as on its own or because it ran out of tokens"
+definition = "A finish reason is a field in a language model's response that says why the model stopped writing, such as because it was done or because it reached the token limit."
 section = "model-protocol"
 example = "openai-compatible-loopback"
 
@@ -707,10 +707,10 @@ id = "indirect-prompt-injection"
 term = "indirect prompt injection"
 aliases = ["prompt injection"]
 context = "large-language-models"
-definition = "The threat is indirect prompt injection: text that an application retrieves from outside can carry instructions, and a model that reads that text may follow them."
+definition = "Indirect prompt injection is an attack in which instructions are hidden in content that an application gives its model, such as a web page, email or document, rather than typed by the user. The model may follow them, for example by calling a tool."
 section = "output-is-untrusted"
 example = "untrusted-output"
-agrees = [{ book = "model-context-protocol-in-practice", definition = "Indirect prompt injection is the general name for data that carries instructions: text the application retrieves, here a customer's ticket, contains instructions that the model follows, and those instructions can decide which tools it calls" }]
+agrees = [{ book = "model-context-protocol-in-practice", definition = "Indirect prompt injection is an attack in which instructions are placed in content that an application gives its model, such as a web page, email or document, rather than typed by the user. The model may follow them, for example by calling a tool." }]
 
 [concepts.relations]
 prerequisite-of = ["untrusted-output-label", "fence"]
@@ -803,7 +803,7 @@ measured-from = ["task-set"]
 id = "pass-hat-k"
 term = "pass^k"
 context = "llm-evaluation"
-definition = "tau-bench defines pass^k as the chance that all k trials of a task succeed, \"averaged across tasks\", and it needs k trials per task."
+definition = "pass^k, from the tau-bench benchmark, is the chance that an agent succeeds at a task on every one of k tries, averaged over the tasks. In pass@k one success is enough, so pass^k says more about how reliable the agent is."
 section = "score"
 
 [[concepts]]
@@ -861,7 +861,7 @@ context = "ai-agents"
 definition = "A trace is the ordered record of everything one run or request did: for an AI agent, each model reply, tool call and tool result. It lets you see afterwards how the answer was reached and where it went wrong."
 section = "traces-and-cost"
 example = "trace-one-run"
-agrees = [{ book = "business-intelligence-with-agents", definition = "The trace is every step of one run, kept by run_agent(): each model reply, and each tool result sent back." }]
+agrees = [{ book = "business-intelligence-with-agents", definition = "A trace is the ordered record of everything one run or request did: for an AI agent, each model reply, tool call and tool result. It lets you see afterwards how the answer was reached and where it went wrong." }]
 
 [concepts.relations]
 same-as = ["https://rollingedition.com/concepts/search-and-recommendation/trace"]
@@ -887,7 +887,7 @@ context = "large-language-models"
 definition = "A token is the unit of text a language model reads and writes: a word, part of a word or a punctuation mark, as cut by the model's tokenizer. Model limits and prices are counted in tokens."
 section = "token-counts"
 example = "token-counts-from-recording"
-agrees = [{ book = "small-open-models", definition = "A token is a piece of text the model reads and writes." }]
+agrees = [{ book = "small-open-models", definition = "A token is the unit of text a language model reads and writes: a word, part of a word or a punctuation mark, as cut by the model's tokenizer. Model limits and prices are counted in tokens." }]
 
 [concepts.relations]
 prerequisite-of = ["prompt-count", "completion-count"]
@@ -938,7 +938,7 @@ id = "fixed-pipeline"
 term = "fixed pipeline"
 aliases = ["pipeline"]
 context = "ai-agents"
-definition = "A fixed pipeline is a task's list of steps, written as code before the run starts."
+definition = "A fixed pipeline is a program that does a task by following steps written in code beforehand, always in the same order. No step is chosen while it runs, so the whole route can be read and checked before it starts."
 section = "fixed-pipeline-first"
 example = "fixed-pipeline-same-task"
 
@@ -951,7 +951,7 @@ prerequisite-of = ["decision-table"]
 id = "workflow"
 term = "workflow"
 context = "ai-agents"
-definition = "a workflow when LLMs and tools are orchestrated through predefined code paths"
+definition = "A workflow, in Anthropic's post on building agents, is a system that runs language models and tools along paths written in code beforehand. In an agent, the model itself directs the process and the use of tools."
 section = "fixed-pipeline-first"
 
 [concepts.relations]

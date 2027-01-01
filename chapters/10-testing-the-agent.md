@@ -90,7 +90,9 @@ The second rule is for a stop task. A stop task, in this book, is one that an ag
 
 A run that hits a limit or a stuck rule is not done. A child that hits its budget and hands back a stop as a handoff to its parent has not finished, so it is not done ([a-stop-handed-back](#a-stop-handed-back)).
 
-pass@1 is the share of tasks that a model or agent gets right in a single attempt. In pass@k, by contrast, a task counts if any of k attempts succeeds. The score here is pass@1: the number of done tasks, divided by the number of tasks. pass^k is a different measure again. [tau-bench](https://arxiv.org/abs/2406.12045) defines pass^k as the chance that all k trials of a task succeed, "averaged across tasks", and it needs k trials per task. Each task here has one run, so k above 1 is not measured, and pass^k is not reported ([what the score does not say](#score-limits)). The estimator in `lib/tasks.py` gives the mean when k is 1, and the example asserts that.
+pass@1 is the share of tasks that a model or agent gets right in a single attempt. In pass@k, by contrast, a task counts if any of k attempts succeeds. The score here is pass@1: the number of done tasks, divided by the number of tasks.
+
+pass^k, from the [tau-bench](https://arxiv.org/abs/2406.12045) benchmark, is the chance that an agent succeeds at a task on every one of k tries, averaged over the tasks. In pass@k one success is enough, so pass^k says more about how reliable the agent is. It needs at least k trials of each task. Each task here has one run, so k above 1 is not measured, and pass^k is not reported ([what the score does not say](#score-limits)). The estimator in `lib/tasks.py` gives the mean when k is 1, and the example asserts that.
 
 Before it prints anything, the script replays the stored runs and checks them against the record, and it asserts the recorded counts too.
 
