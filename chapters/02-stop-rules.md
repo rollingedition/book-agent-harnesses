@@ -41,7 +41,7 @@ The word turn needs care on that page. A turn is one exchange in a conversation 
 
 ## The budget counts steps {#step-budget}
 
-A model that never calls `finish` gives the loop no reason to stop, so the loop needs a count that does. A [step](#the-loop) is one call to the model and the reply it returns. The step budget is the most steps a run may take, and the loop stops when it reaches that number. Steps are counted, not timed: the loop reads no clock.
+A model that never calls `finish` gives the loop no reason to stop, so the loop needs a count that does. A [step](#the-loop) is one call to the model and the reply it returns. A step budget, or step cap, is a limit on the number of calls to the model that one run of an agent may make. The run stops at that number, finished or not, so an agent getting nowhere can't go on using tokens. Steps are counted, not timed: the loop reads no clock.
 
 The [task set](#testing-the-agent), the 20 tasks this chapter's last example counts, runs on tool set v1 with a budget of {{out:stop-rules-over-task-set:task set step cap}} steps. Chapter 1 uses a smaller budget, 8.
 
